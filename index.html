@@ -20,10 +20,17 @@ button{font:600 1.05rem Mali,sans-serif;border:0;border-radius:99px;padding:12px
 button:focus-visible{outline:4px solid var(--gold)}
 .gift{background:none;font-size:7rem;padding:0;animation:w 1.4s infinite}
 @keyframes w{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-9deg)}88%{transform:rotate(9deg)}}
-.tree{position:relative;font-size:10rem;line-height:1.3}
-.tree span{position:absolute;font-size:1.8rem}
-.orn button{background:var(--pink);font-size:1.8rem;padding:8px 16px}
-.orn button:disabled{opacity:.25}
+.tree{width:100%;max-width:260px;display:block;margin:4px auto}
+.o{opacity:0;transform:translateY(-30px) scale(1.6);transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.o.in{opacity:1;transform:none}
+.lights{animation:tw 1.2s infinite alternate}@keyframes tw{to{opacity:.35}}
+.orn{display:flex;gap:10px;justify-content:center}
+.orn button{background:#ffe5ea;color:#4a1f28;border-radius:20px;width:86px;padding:8px 0;margin:0;font-size:.9rem;box-shadow:0 4px 0 #f0aab8}
+.orn button:active{transform:translateY(3px);box-shadow:0 1px 0 #f0aab8}
+.orn svg{display:block;width:46px;height:46px;margin:auto}
+.orn button:disabled{opacity:.35;box-shadow:none}
+section{box-shadow:0 16px 40px #0004}
+section.on{animation:pop .4s}@keyframes pop{from{transform:scale(.94);opacity:0}}
 .ticket{background:var(--gold);color:#4a1f28;border-radius:18px;margin:14px 0;padding:18px 14px;
 -webkit-mask:radial-gradient(circle 14px at 0 66%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 66%,#0000 98%,#000) right/51% 100% no-repeat}
 .ticket b{display:block;font:400 1.9rem/1.4 Itim,cursive}
@@ -38,12 +45,24 @@ button:focus-visible{outline:4px solid var(--gold)}
 <button class="gift" onclick="go(2)" aria-label="เปิดกล่องของขวัญ">🎁</button>
 </section>
 <section id="s2">
-<h1>ยินดีด้วย! เธอคือผู้โชคดี 🎉</h1>
-<p>จากผู้เข้าร่วมทั้งหมด 1 คน<br>ช่วยซานต้าแต่งต้นไม้ 3 ชิ้นเพื่อรับรางวัล</p>
-<div class="tree" id="tree">🎄</div>
-<div class="orn">
-<button onclick="hang(this,38,42)" aria-label="แขวนโบว์">🎀</button><button onclick="hang(this,54,62)" aria-label="แขวนกระดิ่ง">🔔</button><button onclick="hang(this,45,4)" aria-label="ติดดาว">⭐</button>
-</div>
+<h1>ยินดีด้วย!<br>เธอคือผู้โชคดี</h1>
+<p>จากผู้เข้าร่วมทั้งหมด 1 คน<br>แตะของตกแต่งให้ครบ 3 ชิ้นเพื่อรับรางวัล</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="star"><path d="M0-20L5.9-6.5 20.5-6 9 3.5 12.4 17.5 0 9.5-12.4 17.5-9 3.5-20.5-6-5.9-6.5Z" fill="#ffd45e" stroke="#e2a62b" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="bow" stroke="#b92f4d" stroke-width="2" stroke-linejoin="round" fill="#ee5c77"><path d="M-3 2L-13 20-6 18-2 22 2 4ZM3 2L13 20 6 18 2 22-2 4Z"/><path d="M0 0C-8-14-24-13-21 0-24 13-8 12 0 0ZM0 0C8-14 24-13 21 0 24 13 8 12 0 0Z"/><circle r="5.5" fill="#ffc6d0"/></g>
+<g id="bell" stroke="#c48a1c" stroke-width="2" fill="#ffd45e"><circle cy="-16" r="3.5" fill="none"/><path d="M-17 11C-10 6-13-14 0-14S10 6 17 11Z" stroke-linejoin="round"/><circle cy="15" r="4.5" fill="#e2a62b"/></g>
+</defs></svg><svg class="tree" viewBox="0 0 240 280" role="img" aria-label="ต้นคริสต์มาส">
+<ellipse cx="120" cy="262" rx="100" ry="13" fill="#f3dfe3"/>
+<rect x="106" y="222" width="28" height="38" rx="5" fill="#8b5a3c"/>
+<g stroke-linejoin="round" stroke-width="16"><path d="M120 142L204 228Q162 214 120 232Q78 214 36 228Z" fill="#1f6b4f" stroke="#1f6b4f"/><path d="M120 94L186 170Q153 158 120 174Q87 158 54 170Z" fill="#277f5e" stroke="#277f5e"/><path d="M120 48L166 112Q143 103 120 116Q97 103 74 112Z" fill="#31946d" stroke="#31946d"/></g>
+<g class="lights"><circle cx="106" cy="86" r="4" fill="#fff3b0"/><circle cx="145" cy="108" r="4" fill="#ffc6d0"/><circle cx="84" cy="163" r="4" fill="#bfe6ff"/><circle cx="128" cy="140" r="4" fill="#fff3b0"/><circle cx="175" cy="217" r="4" fill="#bfe6ff"/><circle cx="62" cy="217" r="4" fill="#ffc6d0"/><circle cx="118" cy="199" r="4" fill="#fff3b0"/></g>
+<circle id="slot" cx="120" cy="39" r="12" fill="none" stroke="#c9b3b8" stroke-width="2" stroke-dasharray="4 4"/>
+<g transform="translate(120 39)"><use id="o-star" class="o" href="#star"/></g>
+<g transform="translate(95 143)"><use id="o-bow" class="o" href="#bow"/></g>
+<g transform="translate(148 193)"><use id="o-bell" class="o" href="#bell"/></g>
+</svg>
+<div class="orn"><button data-o="bow" onclick="hang(this)"><svg viewBox="-26 -26 52 52"><use href="#bow"/></svg>โบว์</button><button data-o="bell" onclick="hang(this)"><svg viewBox="-26 -26 52 52"><use href="#bell"/></svg>กระดิ่ง</button><button data-o="star" onclick="hang(this)"><svg viewBox="-26 -26 52 52"><use href="#star"/></svg>ดาว</button></div>
+<p id="count" aria-live="polite">แต่งแล้ว 0 จาก 3</p>
 </section>
 <section id="s3">
 <h1>ตั๋วรางวัลพิเศษ</h1>
@@ -64,7 +83,7 @@ button:focus-visible{outline:4px solid var(--gold)}
 const $=i=>document.getElementById(i);
 function go(n){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s'+n));scrollTo(0,0)}
 let hung=0,tries=0;
-function hang(b,x,y){b.disabled=true;const s=document.createElement('span');s.textContent=b.textContent;s.style.left=x+'%';s.style.top=y+'%';$('tree').append(s);if(++hung==3)setTimeout(()=>go(3),900)}
+function hang(b){b.disabled=true;const o=b.dataset.o;$('o-'+o).classList.add('in');if(o=='star')$('slot').style.display='none';$('count').textContent=++hung==3?'สวยที่สุดเลย! กำลังเปิดรางวัล…':'แต่งแล้ว '+hung+' จาก 3';if(hung==3)setTimeout(()=>go(3),1800)}
 function dodge(){const t=['แน่ใจเหรอ? 🥺','คิดใหม่อีกทีน้า','ซานต้าจะร้องไห้แล้วนะ 😭','ปุ่มนี้หมดสต็อกแล้ว'];$('msg').textContent=t[tries];tries++;
 $('yes').style.fontSize=(1.05+tries*.15)+'rem';
 if(tries>=4){$('no').hidden=true}else $('no').style.transform=`translate(${tries%2?-70:40}px,${tries*4}px)`}
